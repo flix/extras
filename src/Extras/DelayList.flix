@@ -126,7 +126,7 @@ pub mod Extras.DelayList {
 
     instance Iterable[DelayList[a]] {
         type Elm = a
-        pub def iterator(rc: Region[r], l: DelayList[a]): Iterator[a, r, r] \ r = DelayList.iterator(rc, l)
+        pub def iterator(rc: Region[r], l: DelayList[a]): Iterator[a, { Read[r], Write[r] }, r] \ Write[r] = DelayList.iterator(rc, l)
     }
 
     instance ForEach[DelayList[a]] {
@@ -1198,7 +1198,7 @@ pub mod Extras.DelayList {
     /// Forces the entire list `l`.
     ///
     @Experimental
-    pub def toArray(rc: Region[r], l: DelayList[a]): Array[a, r] \ r =
+    pub def toArray(rc: Region[r], l: DelayList[a]): Array[a, r] \ Write[r] =
         let a = Array.empty(rc, length(l));
         forEach(match (i, y) -> Array.put(y, i, a), zipWithIndex(l));
         a
@@ -1221,7 +1221,7 @@ pub mod Extras.DelayList {
     /// Does not force any elements of the list.
     ///
     @Experimental @Lazy
-    pub def iterator(rc: Region[r], l: DelayList[a]): Iterator[a, r, r] \ r =
+    pub def iterator(rc: Region[r], l: DelayList[a]): Iterator[a, { Read[r], Write[r] }, r] \ Write[r] =
         let cursor = Ref.fresh(rc, l);
         let next = () -> {
             let ll = Ref.get(cursor);
