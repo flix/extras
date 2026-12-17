@@ -14,9 +14,32 @@
  * limitations under the License.
  */
 
+///
+/// A library of functions on `DelayList`s, i.e. lists whose tails may be lazy.
+///
+/// The tail of a lazy list is computed when it is first needed, and at most
+/// once. A `DelayList` can therefore be infinite, e.g. `repeat` and `startFrom`.
+///
+/// Operations that take a function, such as `map` and `filter`, apply it lazily
+/// if it is pure and eagerly if it is impure. Operations that need every element,
+/// such as `length`, force the entire list and do not terminate if it is infinite.
+///
 pub mod Extras.DelayList {
     use Math.Shuffle
 
+    ///
+    /// The DelayList type.
+    ///
+    /// An immutable list where each tail is either eager or lazy:
+    ///
+    /// - `ENil` is the empty list.
+    /// - `ECons(x, xs)` is the element `x` followed by the eager tail `xs`.
+    /// - `LCons(x, xs)` is the element `x` followed by the lazy tail `xs`.
+    /// - `LList(xs)` is a list which is itself lazy.
+    ///
+    /// The different representations of a list are not distinguished by its `Eq`
+    /// and `Order` instances, which force the lists as far as needed.
+    ///
     pub enum DelayList[a] {
         case ENil
         case ECons(a, DelayList[a])
