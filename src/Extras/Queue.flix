@@ -14,6 +14,12 @@
  * limitations under the License.
  */
 
+///
+/// A library of functions on `Queue`s, i.e. immutable first-in, first-out queues.
+///
+/// Elements are added to the back of a queue with `enqueue` and removed from its
+/// front with `dequeue`. Both return a new queue and leave the original unchanged.
+///
 pub mod Extras.Queue {
 
     ///

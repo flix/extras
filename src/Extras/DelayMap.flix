@@ -14,10 +14,27 @@
  * limitations under the License.
  */
 
+///
+/// A library of functions on `DelayMap`s, i.e. maps whose values may be lazy.
+///
+/// A lazy value is computed when it is first needed, and at most once.
+///
+/// Operations that take a function, such as `map`, apply it lazily if it is pure
+/// and eagerly if it is impure. Operations that need every value may force the
+/// values in parallel if the map is large. Use `forceAll` to force every value.
+///
 pub mod Extras.DelayMap {
 
     import java.lang.Runtime
 
+    ///
+    /// The DelayMap type.
+    ///
+    /// An immutable map from keys of type `k` to lazy values of type `v`.
+    ///
+    /// A map is represented as a red-black tree ordered by its keys. The keys are
+    /// eager, i.e. only the values are lazy.
+    ///
     pub enum DelayMap[k, v] {
         case DMap(RedBlackTree[k, Lazy[v]])
     }
